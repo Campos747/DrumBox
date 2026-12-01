@@ -20,16 +20,15 @@ UDP_PORT = 5005
 
 # --- CONFIGURAÇÕES MIDI (Padrão General MIDI Percussion) ---
 # 36 = Bumbo, 38 = Tarola, 42 = Hi-Hat, 45 = Timbalão Grave, 48 = Timbalão Médio, 49 = Crash, 51 = Ride, 39 = Palma
-MIDI_NOTES = [36, 38, 42, 45, 48, 49, 51, 39]
+MIDI_NOTES = [36, 38, 42, 45, 48, 49, 51]
 NOTE_NAMES = [
-    "Bumbo",
-    "Tarola",
+    "Kick",
+    "Snare",
     "Hi-Hat",
-    "Timb. 1",
-    "Timb. 2",
+    "Tom 1",
+    "Tom 2",
     "Crash",
-    "Ride",
-    "Palma",
+    "Ride"
 ]
 MIDI_CHANNEL = 9  # Canal 10 MIDI (0-15)
 
@@ -160,7 +159,7 @@ fig.canvas.manager.set_window_title(
 )
 
 labels = [
-    f"Piezo {i}\n({NOTE_NAMES[i]} - N{MIDI_NOTES[i]})" for i in range(NUM_PIEZOS)
+    f"({NOTE_NAMES[i]} - N{MIDI_NOTES[i]})" for i in range(NUM_PIEZOS)
 ]
 display_values = [0] * NUM_PIEZOS
 
@@ -168,8 +167,8 @@ bars = ax.bar(
     labels, display_values, color="#2b8cbe", edgecolor="#045a8d", linewidth=1.2
 )
 
-#ax.set_ylim(0, 4250)
-ax.set_ylim(0, 4000)
+ax.set_ylim(0, 4250)
+#ax.set_ylim(0, 4000)
 ax.set_ylabel("Intensidade ADC (0 - 4095)")
 ax.set_title(f"ESP32 Piezo Drum MIDI — [{modo_txt}]")
 ax.grid(axis="y", linestyle="--", alpha=0.5)
